@@ -315,10 +315,13 @@ export class Hub extends DurableObject<Env> {
     for (const target of targets) safeSend(target, delivered);
   }
 
-  // Runs for a close the device makes. One the service makes runs
-  // neither this nor webSocketError, and is handled where it is made.
+  // Runs for a close the device makes, which waits for its answer: the
+  // runtime sends none for a hibernated socket. One the service makes
+  // runs neither this nor webSocketError, and is handled where it is
+  // made.
   override webSocketClose(ws: WebSocket) {
     this.depart(ws);
+    ws.close();
   }
 
   // What the runtime calls instead on an abnormal end.
