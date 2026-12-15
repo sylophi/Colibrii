@@ -143,6 +143,9 @@ All sent by the service.
 
 Any other close: reconnect.
 
+The service answers a close frame a device sends with one of its own,
+which carries no code.
+
 ## Reconnecting
 
 What a device should do, so many devices behave alike:

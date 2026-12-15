@@ -207,6 +207,12 @@ describe("one device, several sockets", () => {
 });
 
 describe("closing", () => {
+  it("answers a device's close with its own", async () => {
+    const socket = await connect((await enrolled()).credential);
+    socket.close();
+    expect((await socket.closed).code).toBe(1005);
+  });
+
   it("closes a removed device's sockets with 4102, and it leaves the roster", async () => {
     const a = await enrolled();
     const b = await enrolled({ account: a.account });
